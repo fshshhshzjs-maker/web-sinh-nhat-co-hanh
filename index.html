@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#030712" />
+  <title>Giáng Sinh An Lành 🎄✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Bầu trời sao & sao băng (giống khúc đầu file mẫu) -->
+  <div id="star-sky" aria-hidden="true"></div>
+  <!-- Tuyết rơi & hiệu ứng chuyển cảnh toàn màn hình -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="transition-canvas" aria-hidden="true"></canvas>
+  <div id="aurora-veil" aria-hidden="true"></div>
+
+  <!-- Nhạc nền mới: 5IN1 - Chờ Chút × Chẳng Giống Giáng Sinh × Nơi Này Có Anh × In Love -->
+  <audio id="bg-music" src="music.mp3" preload="auto" loop></audio>
+  <audio id="birthday-music" src="happy-birthday.mp3" preload="auto" loop></audio>
+  <input id="music-file-input" type="file" accept="audio/*" hidden />
+  <input id="lrc-file-input" type="file" accept=".lrc,.txt" hidden />
+  <input id="photo-file-input" type="file" accept="image/*" multiple hidden />
+
+  <!-- Khung hiển thị Lyric đồng bộ theo nhạc (giống hiệu ứng file mẫu) -->
+  <div id="lyric-zone" class="lyric-zone" aria-live="off" aria-hidden="true">
+    <div class="lyric-line" id="lyric-top"></div>
+    <div class="lyric-line" id="lyric-bottom"></div>
+  </div>
+
+  <!-- Nút Play Music góc dưới trái (giống ảnh mẫu) -->
+  <div class="music-dock" id="music-dock">
+    <button id="music-btn" class="music-pill" type="button" title="Bật / Tắt nhạc">
+      <span class="music-dot" id="music-dot">🎵</span>
+      <span class="music-label" id="music-label">Play Music</span>
+    </button>
+    <button id="music-pick-btn" class="music-pick-btn" type="button" title="Chọn file nhạc khác (.mp3)">
+      📂
+    </button>
+    <button id="lyric-btn" class="music-pick-btn" type="button" title="Cài đặt / dán Lyric nhạc (.lrc)">
+      📝
+    </button>
+  </div>
+
+  <!-- Nút điều hướng lên/xuống bên phải (giống ảnh mẫu, bấm vào mới chuyển cảnh) -->
+  <div class="side-nav" id="side-nav" hidden>
+    <button id="nav-prev" class="nav-circle" type="button" aria-label="Quay lại">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </button>
+    <button id="nav-next" class="nav-circle" type="button" aria-label="Tiếp theo">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       CẢNH 0: MÀN HÌNH NHẬP MẬT KHẨU
+       ========================================================= -->
+  <section id="scene-password" class="scene active" aria-label="Nhập mật khẩu">
+    <div class="lock-card">
+      <div class="lock-crest">🎄</div>
+      <h1>Mở Khóa Món Quà Giáng Sinh</h1>
+      <p class="lock-sub">Nhập mật khẩu bí mật để bước vào đêm Noel nhé ✨</p>
+
+      <form id="password-form" class="lock-form" autocomplete="off">
+        <div class="input-wrap">
+          <input id="password-input" type="password" placeholder="Nhập mật khẩu..." aria-label="Mật khẩu" autofocus />
+          <button id="toggle-pw-vis" class="pw-eye" type="button" aria-label="Hiện mật khẩu">👁️</button>
+        </div>
+        <button id="unlock-btn" class="glow-btn" type="submit">Mở Quà 🎁</button>
+      </form>
+
+      <p id="password-error" class="lock-error" role="alert"></p>
+      <p class="lock-hint" id="password-hint"></p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CẢNH 1: KHÚC ĐẦU "HAI CỤC RAU CÂU" (CHẠM ĐỂ CHUYỂN)
+       ========================================================= -->
+  <section id="scene-intro" class="scene" aria-label="Lời chào mở đầu">
+    <div class="intro-stage" id="intro-stage">
+      <div id="intro-pink-glow"></div>
+
+      <div id="intro-text" class="intro-text show">này cô Hạnh ơi</div>
+
+      <div id="jelly-eyes" class="linh-bao-wrap" aria-hidden="true">
+        <img id="linh-bao-hero" class="linh-bao-hero" src="linh-bao.png" alt="Linh Bảo" />
+      </div>
+
+      <div class="tap-prompt" id="intro-tap-prompt">Chạm vào màn hình để tiếp tục ✨</div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CẢNH 2: CÂY THÔNG NEON + QUẢ CẦU + HỘP QUÀ + NGÔI SAO BUNG LẠI
+       ========================================================= -->
+  <section id="scene-tree" class="scene" aria-label="Cây thông Noel">
+    <div class="tree-wrap" id="tree-wrap">
+      <canvas id="tree-canvas"></canvas>
+      <div id="ornaments" aria-label="Các quả cầu lời chúc"></div>
+      <button id="gift-button" class="gift-hit-btn" type="button" aria-label="Mở hộp quà để nhận lời chúc bất ngờ"
+        title="Chạm hộp quà để mở lời chúc bất ngờ 🎁"></button>
+      <button id="star-replay-btn" class="star-hit-btn" type="button"
+        aria-label="Ấn vào ngôi sao trên đỉnh cây để lặp lại hiệu ứng xuất hiện"
+        title="Ấn ngôi sao để bung lại hiệu ứng ⭐"></button>
+    </div>
+
+    <!-- Đồi tuyết trắng ở đáy giống ảnh mẫu -->
+    <div class="snow-hill-wrap" aria-hidden="true">
+      <svg class="snow-hill-svg" viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path d="M0,78 C180,22 360,30 560,74 C760,118 960,26 1180,58 C1310,76 1390,54 1440,44 L1440,160 L0,160 Z"
+          fill="url(#snowHillGrad)" />
+        <defs>
+          <linearGradient id="snowHillGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#e5f0ff" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="tree-footer-hint">
+      <span>Kéo xoay · cuộn zoom · lướt quả cầu xem tên · chạm hộp quà 🎁 · ấn ngôi sao ⭐</span>
+      <button id="to-letter-btn" class="snow-next-btn" type="button">
+        Mở Thư Lời Chúc 💌 →
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CẢNH 3: THƯ LỜI CHÚC GIÁNG SINH (BẠN TỰ THÊM NỘI DUNG SAU)
+       ========================================================= -->
+  <section id="scene-letter" class="scene" aria-label="Thư lời chúc Giáng Sinh">
+    <div class="letter-stage">
+      <div class="envelope-wrap" id="envelope-wrap">
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body"></div>
+          <button id="open-envelope-btn" class="wax-seal" type="button" aria-label="Mở phong thư">
+            <span>🎄</span>
+            <small>Chạm để mở thư</small>
+          </button>
+        </div>
+      </div>
+
+      <article class="letter-paper" id="letter-paper" aria-hidden="true">
+        <div class="letter-ribbon">✨ Thư Giáng Sinh ✨</div>
+        <h2 class="letter-title">Gửi cô Hạnh,</h2>
+
+        <!-- =====================================================
+             PHẦN LỜI CHÚC: BẠN CHỈNH SỬA ĐOẠN NỘI DUNG BÊN DƯỚI NHÉ
+             ===================================================== -->
+        <div class="letter-body" id="letter-body">
+          <p>
+            Giáng Sinh năm nay, chúc cô Hạnh luôn thật nhiều niềm vui, bình an và
+            lúc nào cũng giữ trên môi nụ cười thật tươi nha.
+          </p>
+          <p class="letter-placeholder-note">
+            (Phần lời chúc riêng của bạn — bạn có thể sửa trực tiếp đoạn chữ này trong file <code>index.html</code> sau
+            nhé!)
+          </p>
+          <p class="letter-sign">Merry Christmas 🎄💖</p>
+        </div>
+
+        <div class="letter-actions">
+          <button id="to-memories-btn" class="glow-btn" type="button">
+            Bước vào Hồi Niệm ✨ →
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CẢNH 4: HỒI NIỆM — NHỮNG TẤM ẢNH RƠI KÈM HIỆU ỨNG
+       ========================================================= -->
+  <section id="scene-memories" class="scene" aria-label="Hồi niệm kỷ niệm">
+    <div class="memories-header">
+      <div>
+        <h2>❄️ Hồi Niệm Kỷ Niệm ❄️</h2>
+        <p>
+          <span id="memory-subtitle">Chạm ảnh để phóng to • Kéo thả nhiều ảnh vào đây • Sau 14 tấm sẽ chạy vào hình trái
+            tim 💖</span>
+          <span id="memory-status-pill" class="memory-status-pill">0 / 14 ảnh</span>
+        </p>
+      </div>
+      <div class="memories-controls">
+        <button id="add-photos-btn" class="glass-btn" type="button">➕ Thêm ảnh</button>
+        <button id="manage-photos-btn" class="glass-btn" type="button">🖼️ Quản lý (<span
+            id="photo-count-badge">15</span>)</button>
+        <button id="toggle-heart-btn" class="glass-btn" type="button">💖 Ghép tim ngay</button>
+        <button id="reset-photos-btn" class="glass-btn" type="button" title="Đặt lại về bộ ảnh mặc định">🔄 Mặc
+          định</button>
+        <button id="back-to-tree-btn" class="glass-btn" type="button">🎄 Về cây thông</button>
+      </div>
+    </div>
+
+    <div id="memories-field" class="memories-field">
+      <div id="drop-overlay" class="drop-overlay" aria-hidden="true">
+        <div>📸 Thả ảnh vào đây để thêm vào kỷ niệm ✨</div>
+      </div>
+    </div>
+
+    <!-- Modal phóng to ảnh khi chạm vào -->
+    <div id="photo-modal" class="photo-modal" hidden>
+      <div class="photo-modal-card">
+        <button id="close-modal-btn" class="modal-close" type="button" aria-label="Đóng">✕</button>
+        <img id="modal-img" alt="Kỷ niệm" />
+        <p id="modal-caption"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal quản lý nhiều ảnh & chỉnh số ảnh chạy vào trái tim -->
+  <div id="photo-manager-modal" class="photo-modal" hidden>
+    <div class="photo-manager-card">
+      <button id="close-manager-btn" class="modal-close" type="button" aria-label="Đóng">✕</button>
+      <h3>🖼️ Quản Lý Ảnh Kỷ Niệm</h3>
+      <p class="lyric-modal-desc">
+        Bạn có thể thêm nhiều lần, sửa chú thích từng ảnh hoặc xóa ảnh mẫu. Ảnh tải lên được tự động lưu trên trình
+        duyệt!
+      </p>
+
+      <div class="manager-toolbar">
+        <label class="trigger-control" for="heart-trigger-range">
+          Số ảnh rơi trước khi ghép tim:
+          <strong id="heart-trigger-value">12</strong>
+          <input id="heart-trigger-range" type="range" min="10" max="15" step="1" value="12" />
+        </label>
+        <div class="manager-toolbar-btns">
+          <button id="mgr-add-btn" class="glow-btn compact-btn" type="button">➕ Thêm nhiều ảnh</button>
+          <button id="mgr-clear-samples-btn" class="glass-btn dark" type="button">🧹 Xóa ảnh mẫu</button>
+          <button id="mgr-reset-btn" class="glass-btn dark" type="button">🔄 Mặc định</button>
+        </div>
+      </div>
+
+      <div id="photo-manager-grid" class="photo-manager-grid"></div>
+    </div>
+  </div>
+
+  <!-- Modal cài đặt / dán Lyric cho bài hát -->
+  <div id="lyric-modal" class="photo-modal" hidden>
+    <div class="lyric-modal-card">
+      <button id="close-lyric-modal-btn" class="modal-close" type="button" aria-label="Đóng">✕</button>
+      <h3>📝 Lyric Nhạc Đồng Bộ</h3>
+      <p class="lyric-modal-desc">
+        Tải file <code>.lrc</code> (hoặc dán từng dòng dạng <code>[00:12.50] câu hát...</code>).
+        Nếu dán lời thường không có mốc giờ, web sẽ tự chia đều nhịp chạy theo nhạc!
+      </p>
+      <textarea id="lyric-textarea" rows="7"
+        placeholder="[00:10.00] Dán lời bài hát hoặc file .lrc vào đây..."></textarea>
+      <div class="lyric-modal-actions">
+        <button id="pick-lrc-btn" class="glass-btn dark" type="button">📂 Chọn file .lrc</button>
+        <button id="toggle-lyric-btn" class="glass-btn dark" type="button">👁️ Đang bật Lyric</button>
+        <button id="save-lyric-btn" class="glow-btn" type="button">Lưu Lyric ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hộp thoại lời chúc khi bấm quả cầu trên cây thông -->
+  <dialog id="wish-dialog" aria-labelledby="wish-dialog-title" aria-describedby="wish-dialog-message">
+    <button id="close-wish-dialog" class="dialog-close-btn" type="button" aria-label="Đóng hộp thoại">×</button>
+    <div class="dialog-star-icon" aria-hidden="true">✦</div>
+    <h2 id="wish-dialog-title">Một lời chúc dành cho bạn</h2>
+    <p id="wish-dialog-message"></p>
+  </dialog>
+
+  <!-- Thông báo lời chúc bất ngờ khi bấm hộp quà -->
+  <div id="wish-toast" class="wish-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Tinh linh "hai cục rau câu" (CHỈ gồm 2 cục phát sáng) + bong bóng hướng dẫn từng trang -->
+  <div id="jelly-spirit" class="jelly-spirit" hidden aria-live="polite">
+    <div id="spirit-bubble" class="spirit-bubble" hidden></div>
+    <button id="spirit-body" class="spirit-body" type="button" title="Bấm vào Linh Bảo để xem lại hướng dẫn">
+      <img class="spirit-linh-bao" src="linh-bao.png" alt="Linh Bảo" />
+    </button>
+  </div>
+
+  <!-- Modal Hộp Quà: 404 -> Thử lại -> Loading 7s -> Chúc mừng sinh nhật -> 15s tự chuyển sang Hồi Niệm -->
+  <div id="gift-flow-modal" class="photo-modal" hidden>
+    <div class="gift-flow-card">
+      <button id="close-gift-modal-btn" class="modal-close" type="button" aria-label="Đóng">✕</button>
+
+      <!-- Bước 1: Lỗi 404 -->
+      <div id="gift-step-error" class="gift-step">
+        <div class="error-code-badge">404</div>
+        <h3>404 Not Found, vui lòng thử lại</h3>
+        <p class="gift-error-desc">Ôi, món quà của cô Hạnh hình như đang đi lạc đâu mất rồi... Cô thử bấm lại nhé!</p>
+        <button id="gift-retry-btn" class="glow-btn error-retry-btn" type="button">🔄 Thử lại</button>
+      </div>
+
+      <!-- Bước 2: Loading 7 giây -->
+      <div id="gift-step-loading" class="gift-step" hidden>
+        <div class="loading-spinner-emoji">🎁</div>
+        <h3 id="gift-loading-title">Đang tìm lại món quà bí mật...</h3>
+        <div class="gift-progress-track">
+          <div id="gift-progress-bar" class="gift-progress-bar"></div>
+        </div>
+        <p id="gift-loading-pct" class="gift-loading-pct">0%</p>
+      </div>
+
+      <!-- Bước 3: Lời chúc mừng sinh nhật + đếm ngược 15s -->
+      <div id="gift-step-birthday" class="gift-step" hidden>
+        <div class="bday-crest">🎂✨</div>
+        <h3 class="bday-title">Chúc Mừng Sinh Nhật Cô Hạnh!</h3>
+        <p class="bday-message">
+          Chúc cô Hạnh luôn thật nhiều sức khỏe, bình an, lúc nào cũng rạng rỡ và tràn đầy niềm vui!
+          Cảm ơn cô vì luôn tận tâm, dạy hay và hiền dịu với cả lớp 8A1 tụi con 💖
+        </p>
+        <div class="bday-countdown-row">
+          <span id="bday-countdown-pill" class="bday-countdown-pill">⏳ Tự chuyển sang ảnh kỷ niệm sau 15s</span>
+          <button id="bday-go-now-btn" class="glow-btn compact-btn" type="button">Xem ảnh ngay →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button id="fullscreen-btn" class="fullscreen-btn" type="button" aria-label="Bật toàn màn hình" title="Toàn màn hình">
+    <span id="fullscreen-icon" aria-hidden="true">⛶</span>
+  </button>
+  <div id="fs-toast" class="fs-toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
