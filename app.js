@@ -33,20 +33,20 @@ function makeFestiveCardSvg(title, bg1, bg2, emoji) {
 }
 
 const DEFAULT_MEMORY_PHOTOS = [
-  { src: "photos/selfie-nhom-ban-nu.jpg", caption: "Selfie nhóm bạn nữ tươi cười" },
-  { src: "photos/dai-hoi-chi-doi-8a1-phat-bieu.jpg", caption: "Đại hội Chi đội 8A1 phát biểu" },
-  { src: "photos/nhom-nam-8a1-chup-cung-co.jpg", caption: "Các bạn nam 8A1 chụp cùng cô" },
-  { src: "photos/mam-co-trung-thu-8a1-1.jpg", caption: "Mâm cỗ Trung thu 8A1 rực rỡ" },
-  { src: "photos/mam-co-trung-thu-8a1-2.jpg", caption: "Khoảnh khắc Trung thu yêu thương" },
-  { src: "photos/lop-8a1-chup-ky-niem-1.jpg", caption: "Tập thể lớp 8A1 vui đến trường" },
-  { src: "photos/lop-8a1-chup-ky-niem-2.jpg", caption: "Nụ cười rạng rỡ của Team 8A1" },
-  { src: "photos/tiet-hoc-tinh-ban-8a1.jpg", caption: "Giờ học xây dựng tình bạn" },
-  { src: "photos/gio-an-trua-nhom-nam.jpg", caption: "Giờ ăn trưa vui nhộn cùng nhau" },
-  { src: "photos/gio-an-trua-nhom-nu.jpg", caption: "Bữa trưa thân thiết của các bạn nữ" },
-  { src: "photos/chuong-trinh-dai-hoi-8a1.jpg", caption: "Không khí Đại hội Chi đội 8A1" },
-  { src: "photos/chao-co-nghi-le-8a1.jpg", caption: "Khoảnh khắc chào cờ trang nghiêm" },
-  { src: "photos/mam-co-trung-thu-co-hanh-va-lop.jpg", caption: "Cô Hạnh & lớp 8A1 bên mâm cỗ Trung thu" },
-  { src: "photos/chup-chung-co-tro-8a1.jpg", caption: "Cả lớp 8A1 chụp cùng cô Hạnh" },
+  { src: "selfie-nhom-ban-nu.jpg", caption: "Selfie nhóm bạn nữ tươi cười" },
+  { src: "dai-hoi-chi-doi-8a1-phat-bieu.jpg", caption: "Đại hội Chi đội 8A1 phát biểu" },
+  { src: "nhom-nam-8a1-chup-cung-co.jpg", caption: "Các bạn nam 8A1 chụp cùng cô" },
+  { src: "mam-co-trung-thu-8a1-1.jpg", caption: "Mâm cỗ Trung thu 8A1 rực rỡ" },
+  { src: "mam-co-trung-thu-8a1-2.jpg", caption: "Khoảnh khắc Trung thu yêu thương" },
+  { src: "lop-8a1-chup-ky-niem-1.jpg", caption: "Tập thể lớp 8A1 vui đến trường" },
+  { src: "lop-8a1-chup-ky-niem-2.jpg", caption: "Nụ cười rạng rỡ của Team 8A1" },
+  { src: "tiet-hoc-tinh-ban-8a1.jpg", caption: "Giờ học xây dựng tình bạn" },
+  { src: "gio-an-trua-nhom-nam.jpg", caption: "Giờ ăn trưa vui nhộn cùng nhau" },
+  { src: "gio-an-trua-nhom-nu.jpg", caption: "Bữa trưa thân thiết của các bạn nữ" },
+  { src: "chuong-trinh-dai-hoi-8a1.jpg", caption: "Không khí Đại hội Chi đội 8A1" },
+  { src: "chao-co-nghi-le-8a1.jpg", caption: "Khoảnh khắc chào cờ trang nghiêm" },
+  { src: "mam-co-trung-thu-co-hanh-va-lop.jpg", caption: "Cô Hạnh & lớp 8A1 bên mâm cỗ Trung thu" },
+  { src: "chup-chung-co-tro-8a1.jpg", caption: "Cả lớp 8A1 chụp cùng cô Hạnh" },
 ];
 let memoryPhotos = DEFAULT_MEMORY_PHOTOS.map((p, idx) => ({ id: `sample_${idx}`, ...p, isCustom: false }));
 
